@@ -13,10 +13,14 @@
 **Not verified**
 - Live camera with a real person. Nothing here, or in MyPhysio, has been tried on a human body. Expect threshold tuning in `src/exercises.js`, most of all for plank, push-up and the two one-leg squats.
 - Doses and exercise choice have not been reviewed by a physio or coach.
-- Not committed, not pushed, not deployed. `git init` only.
+
+**Added same day: indicative time.** Each session card shows "About N min" for the current profile, and the session header shows "about N min left", recalculated at each exercise. One formula (`seconds` / `minutes` in `src/profile.js`): 25 s set-up per exercise, 4 s per rep plus the hold, 20 s rest between sets. It is an estimate, not timed against a real session. Tests 65/65.
+
+**Published (2026-12-05).** Repo https://github.com/Jagadishmn/MyCricketCoach (public, account `Jagadishmn`), app at https://jagadishmn.github.io/MyCricketCoach/ from the `gh-pages` branch. Redeploy with `npm run deploy`. The player's name and age were kept out of the repo because it is public. Checked: Pages build succeeded and the page, modules, service worker, pose model and library all return 200.
+
+**Not verified on a real phone:** install to home screen, camera permission, model speed, speech.
 
 **Next**
 1. The first player runs the Fast bowler session on camera; note every miscount or wrong cue, then tune.
 2. Have his coach look at the exercise list and doses.
-3. Commit, create the GitHub repo, `npm run deploy` for the phone.
-4. Phase 2: shadow drills with held positions. Phase 3: recorded-clip technique review.
+3. Phase 2: shadow drills with held positions. Phase 3: recorded-clip technique review.

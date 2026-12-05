@@ -98,15 +98,10 @@ export function setNote(ex, setIdx, profile) {
 }
 
 const REST_SECS = 20;
-/** Rough session length in minutes at a controlled tempo, including rests and set-up. */
-export function minutes(ids, profile) {
-  let secs = 0;
-  for (const id of ids) {
-    const ex = dose(byId[id], profile);
-    secs += 25 + ex.sets * ex.reps * (4 + ex.hold) + (ex.sets - 1) * REST_SECS;
-  }
-  return Math.max(1, Math.round(secs / 60));
-}
+/** Rough seconds for one dosed exercise at a controlled tempo, including set-up and rests. */
+export const seconds = (ex) => 25 + ex.sets * ex.reps * (4 + ex.hold) + (ex.sets - 1) * REST_SECS;
+/** Indicative length in minutes of a list of dosed exercises. */
+export const minutes = (exercises) => Math.max(1, Math.round(exercises.reduce((s, ex) => s + seconds(ex), 0) / 60));
 
 /** The sessions offered to this player: their role's session first, then the general blocks. */
 export function programme(profile) {
@@ -117,5 +112,5 @@ export function programme(profile) {
   ];
   return routines
     .map((x) => ({ ...x, exercises: x.exercises.filter((id) => allowed(id, profile)) }))
-    .map((x) => ({ ...x, blurb: `${x.blurb} About ${minutes(x.exercises, profile)} minutes.` }));
+    .map((x) => ({ ...x, minutes: minutes(x.exercises.map((id) => dose(byId[id], profile))) }));
 }

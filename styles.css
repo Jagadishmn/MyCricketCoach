@@ -124,3 +124,4 @@ td small { color: var(--muted); }
 .form-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
 .card.recommended { border-color: var(--accent); }
 .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem; }
+.card .time { color: var(--text); font-weight: 700; font-size: 1rem; margin: 0 0 .35rem; }

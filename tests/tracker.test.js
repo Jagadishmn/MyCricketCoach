@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { angle, lean, tilt, toPoints } from '../src/geometry.js';
 import { EXERCISES, byId } from '../src/exercises.js';
-import { AGE_BANDS, HANDS, ROLES, describe, dose, legs, normalise, programme, setNote } from '../src/profile.js';
+import { AGE_BANDS, HANDS, ROLES, describe, dose, legs, minutes, normalise, programme, setNote } from '../src/profile.js';
 import { RepTracker } from '../src/tracker.js';
 import { exerciseFeedback } from '../src/feedback.js';
 import { simBounds, simFrames, simProgress } from '../src/sim.js';
@@ -41,7 +41,7 @@ test('every profile gets a programme of real exercises, with its own session fir
     assert.equal(routines.filter((r) => r.recommended).length, 1);
     for (const r of routines) {
       assert.ok(r.exercises.length >= 2, `${describe(profile)}: ${r.id} is not empty`);
-      assert.match(r.blurb, /About \d+ minutes\.$/);
+      assert.ok(Number.isInteger(r.minutes) && r.minutes >= 1 && r.minutes <= 45, `${r.id}: ${r.minutes} min`);
       for (const id of r.exercises) assert.ok(byId[id], `${r.id} -> ${id}`);
     }
   }
@@ -75,6 +75,16 @@ test('age changes the dose: fewer reps, shorter holds and fewer sets when younge
       if (ex.legSets) assert.equal(d.sets, 2, `${ex.id}: one set per leg at every age`);
     }
   }
+});
+
+test('indicative time: shorter for younger players, and it shrinks as the session goes on', () => {
+  const mins = (age) => programme({ age, hand: 'right', role: 'fast' })[0].minutes;
+  assert.ok(mins('u10') < mins('10-13') && mins('10-13') < mins('14-17') && mins('14-17') < mins('18+'));
+  assert.equal(mins('14-17'), 19);
+  const session = programme({ age: '14-17', hand: 'right', role: 'fast' })[0].exercises.map((id) => dose(byId[id], { age: '14-17' }));
+  assert.equal(minutes(session), 19);
+  assert.ok(minutes(session.slice(5)) < minutes(session.slice(1)));
+  assert.equal(minutes([]), 1);
 });
 
 test('under-10s are not given push-ups', () => {

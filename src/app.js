@@ -1,5 +1,5 @@
 import { byId } from './exercises.js';
-import { AGE_BANDS, HANDS, ROLES, describe, dose, normalise, programme, setNote } from './profile.js';
+import { AGE_BANDS, HANDS, ROLES, describe, dose, minutes, normalise, programme, setNote } from './profile.js';
 import { SKELETON, toPoints, MIN_VIS } from './geometry.js';
 import { RepTracker } from './tracker.js';
 import { createCameraSource, createSimSource } from './sources.js';
@@ -108,7 +108,7 @@ function renderHome() {
     const card = document.createElement('button');
     card.className = `card${r.recommended ? ' recommended' : ''}`;
     card.dataset.routine = r.id;
-    card.innerHTML = `${r.recommended ? '<span class="tag">Recommended for you</span>' : ''}<h3>${r.name}</h3><p>${r.blurb}</p><ul>${r.exercises.map((id) => `<li>${byId[id].name}</li>`).join('')}</ul>`;
+    card.innerHTML = `${r.recommended ? '<span class="tag">Recommended for you</span>' : ''}<h3>${r.name}</h3><p class="time">About ${r.minutes} min</p><p>${r.blurb}</p><ul>${r.exercises.map((id) => `<li>${byId[id].name}</li>`).join('')}</ul>`;
     card.addEventListener('click', () => startSession(r));
     $('routines').append(card);
   }
@@ -195,7 +195,8 @@ function beginExercise(idx) {
   S.seenSince = null;
   S.tracker = null;
   const { ex } = S.records[idx];
-  $('routineProgress').textContent = `${S.routine.name} · exercise ${idx + 1} of ${S.records.length}`;
+  const left = minutes(S.records.slice(idx).map((r) => r.ex));
+  $('routineProgress').textContent = `${S.routine.name} · exercise ${idx + 1} of ${S.records.length} · about ${left} min left`;
   $('exName').textContent = ex.name;
   $('exMeta').textContent = `${ex.sets} × ${ex.reps} reps${ex.hold ? ` · hold ${ex.hold} s` : ''}${ex.alternating ? ' · alternate sides' : ''}${ex.legSets ? ' · one set each leg' : ''}`;
   const first = setNote(ex, 0, profile);

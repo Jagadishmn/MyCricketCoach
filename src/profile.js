@@ -50,6 +50,7 @@ export const role = (profile) => find(ROLES, profile?.role, 0);
 export function normalise(profile) {
   return {
     name: String(profile?.name ?? '').trim().slice(0, 30),
+    org: String(profile?.org ?? '').trim().slice(0, 60), // school, college or club
     age: ageBand(profile).id,
     hand: find(HANDS, profile?.hand, 0).id,
     role: role(profile).id,

@@ -105,8 +105,8 @@ test('hand decides which leg goes first on one-leg exercises', () => {
 });
 
 test('profile: bad or missing stored values fall back to safe defaults', () => {
-  assert.deepEqual(normalise(null), { name: '', age: '14-17', hand: 'right', role: 'fast' });
-  assert.deepEqual(normalise({ name: '  Sam ', age: 'x', hand: 'left', role: 'spin' }), { name: 'Sam', age: '14-17', hand: 'left', role: 'spin' });
+  assert.deepEqual(normalise(null), { name: '', org: '', age: '14-17', hand: 'right', role: 'fast' });
+  assert.deepEqual(normalise({ name: '  Sam ', org: ' City Cricket Club ', age: 'x', hand: 'left', role: 'spin' }), { name: 'Sam', org: 'City Cricket Club', age: '14-17', hand: 'left', role: 'spin' });
   assert.equal(describe({ age: '14-17', hand: 'right', role: 'fast' }), 'Right-arm fast bowler, 14 to 17');
   assert.equal(describe({ age: '18+', hand: 'left', role: 'batter' }), 'Left-handed batter, 18 or older');
 });

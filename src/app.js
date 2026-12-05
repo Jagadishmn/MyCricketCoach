@@ -77,6 +77,7 @@ $('pfRole').innerHTML = options(ROLES);
 function editProfile() {
   const p = normalise(profile);
   $('pfName').value = p.name;
+  $('pfOrg').value = p.org;
   $('pfAge').value = p.age;
   $('pfHand').value = p.hand;
   $('pfRole').value = p.role;
@@ -89,7 +90,7 @@ $('profileEdit').addEventListener('click', editProfile);
 $('profileCancel').addEventListener('click', renderHome);
 $('profileForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  profile = normalise({ name: $('pfName').value, age: $('pfAge').value, hand: $('pfHand').value, role: $('pfRole').value });
+  profile = normalise({ name: $('pfName').value, org: $('pfOrg').value, age: $('pfAge').value, hand: $('pfHand').value, role: $('pfRole').value });
   store.set(PROFILE_KEY, profile);
   renderHome();
 });
@@ -102,7 +103,7 @@ function renderHome() {
   $('profileForm').hidden = true;
   $('profileBar').hidden = false;
   $('routinesBox').hidden = false;
-  $('profileText').textContent = `${profile.name ? `${profile.name} · ` : ''}${describe(profile)}`;
+  $('profileText').textContent = [profile.name, profile.org, describe(profile)].filter(Boolean).join(' · ');
   $('routines').innerHTML = '';
   for (const r of programme(profile)) {
     const card = document.createElement('button');

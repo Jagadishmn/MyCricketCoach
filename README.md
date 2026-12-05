@@ -4,7 +4,7 @@ A cricket fitness coach that watches you through the camera, counts each good re
 
 It is a fitness coach, not a physio or a cricket coach. Every exercise is bodyweight only.
 
-Built on the engine from [MyPhysio](https://github.com/Jagadishmn/MyPhysio).
+App by Jathasya Gowda, NHVPS II, Bangalore. Built on the engine from [MyPhysio](https://github.com/Jagadishmn/MyPhysio).
 
 ## Run
 

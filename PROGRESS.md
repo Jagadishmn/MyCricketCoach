@@ -20,6 +20,10 @@
 
 **Not verified on a real phone:** install to home screen, camera permission, model speed, speech.
 
+**Added 2026-12-05: credit and School / College / Club.** Home page footer and README carry "App by Jathasya Gowda, NHVPS II, Bangalore" (Jagadish asked for his son's name and school to be shown; the app was his son's idea). The profile has a new optional School / College / Club field, stored on the device with the rest of the profile and shown beside the name. Checked in the browser: field saves, reloads into the form, is escaped on display, clears; footer visible. Tests 65/65.
+
+**Open decision: knowing who uses it.** The app has no server, so nothing a player types is visible to anyone else. Jagadish wants to see who is using it. Options put to him: anonymous visit counts, an opt-in "register" that sends name and school/club to a sheet he owns, or a real login. Nothing built yet. Most users are minors, so anything that sends names needs a clear notice and should be opt-in.
+
 **Next**
 1. The first player runs the Fast bowler session on camera; note every miscount or wrong cue, then tune.
 2. Have his coach look at the exercise list and doses.
